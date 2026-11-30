@@ -1,0 +1,90 @@
+#!/bin/sh
+set -eu
+
+usage() {
+    printf 'Usage: %s YEAR\n' "$0"
+}
+
+if [ "$#" -eq 1 ] && [ "$1" = "--help" ]; then
+    usage
+    exit 0
+fi
+
+if [ "$#" -ne 1 ]; then
+    usage >&2
+    exit 2
+fi
+
+year=$1
+case "$year" in
+    [0-9][0-9][0-9][0-9]) ;;
+    *) printf 'Expected a four-digit year, got %s.\n' "$year" >&2; exit 2 ;;
+esac
+
+repo_dir=$(CDPATH= cd "$(dirname "$0")" && pwd)
+year_dir="$repo_dir/$year"
+if [ ! -f "$year_dir/Cargo.toml" ]; then
+    printf 'No Cargo package found for %s.\n' "$year" >&2
+    exit 1
+fi
+
+lock_dir="$year_dir/.new_day.lock"
+mkdir "$lock_dir"
+trap 'rmdir "$lock_dir"' 0
+trap 'exit 1' HUP INT TERM
+set -C
+
+bin_dir="$year_dir/src/bin"
+next_day=1
+for source in "$bin_dir"/day[0-9][0-9]/main.rs "$bin_dir"/day[0-9][0-9].rs; do
+    [ -f "$source" ] || continue
+    name=${source%/main.rs}
+    name=${name##*/}
+    number=${name#day}
+    number=${number%.rs}
+    number=${number#0}
+    if [ "$number" -ge "$next_day" ] && [ "$number" -le 25 ]; then
+        next_day=$((number + 1))
+    fi
+done
+
+if [ "$next_day" -gt 25 ]; then
+    printf '%s has already reached Day 25.\n' "$year" >&2
+    exit 1
+fi
+
+day=$(printf '%02d' "$next_day")
+source_dir="$bin_dir/day$day"
+input_dir="$repo_dir/inputs/$year"
+input_file="$input_dir/day$day.txt"
+readme="$year_dir/README.md"
+mkdir -p "$source_dir" "$input_dir"
+
+if [ ! -f "$input_file" ]; then
+    : > "$input_file"
+fi
+
+if [ ! -f "$readme" ]; then
+    printf '# Advent of Code %s\n\n[Official calendar](https://adventofcode.com/%s)\n\n' "$year" "$year" > "$readme"
+    printf '| Day | Puzzle | Rust | Status |\n| --- | --- | --- | --- |\n' >> "$readme"
+fi
+if ! grep -q "^| $day | " "$readme"; then
+    printf '| %s | [Day %s](https://adventofcode.com/%s/day/%s) | [Source](src/bin/day%s/) | Ready to start |\n' \
+        "$day" "$next_day" "$year" "$next_day" "$day" >> "$readme"
+fi
+
+cat > "$source_dir/main.rs" <<'RUST'
+use std::io::{self, Read};
+
+fn main() {
+    let mut input = String::new();
+    io::stdin()
+        .read_to_string(&mut input)
+        .expect("Failed to read puzzle input from stdin");
+
+    println!("Read {} input lines.", input.lines().count());
+}
+RUST
+
+printf 'Created %s/src/bin/day%s/main.rs and prepared inputs/%s/day%s.txt.\n' "$year" "$day" "$year" "$day"
+printf 'Run it with ./run %s %s.\n' "$year" "$next_day"
