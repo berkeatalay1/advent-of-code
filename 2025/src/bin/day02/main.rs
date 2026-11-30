@@ -19,10 +19,14 @@ fn main() {
             let id_text = id.to_string();
             let current_len = id_text.len();
             for check_len in 1..=current_len / 2 {
-                if check_len * 2 != current_len {
+                // if check_len * 2 != current_len {
+                //     continue;
+                // }
+                //Returned to original version for the second part of the questions
+                if current_len % check_len != 0 {
+                    //println!("Can't divide equal parts, {id}, {current_len}, {check_len}");
                     continue;
                 }
-
                 let check_count = (current_len / check_len) - 1;
                 let current_control = chunk_at(&id_text, check_len, 0);
                 let mut is_found = true;
