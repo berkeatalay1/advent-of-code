@@ -26,14 +26,31 @@ fn main() {
                 }
 
                 let check_count = (current_len / check_len) - 1;
-                let current_control = &id_text[..check_len];
+                let current_control = chunk_at(&id_text, check_len, 0);
                 println!("{current_control}"); // TODO remove this
                 for i in 0..check_count {
-                    let chunk_start = check_len * (i + 1);
-                    let current_check = &id_text[chunk_start..chunk_start + check_len];
+                    let current_check = chunk_at(&id_text, check_len, i + 1);
                     println!("Checking current_control({current_control}) with {current_check}");
                 }
             }
         }
+    }
+}
+
+fn chunk_at(id_text: &str, check_len: usize, index: usize) -> &str {
+    let start = check_len * index;
+    &id_text[start..start + check_len]
+}
+
+#[cfg(test)]
+mod tests {
+    use super::chunk_at;
+
+    #[test]
+    fn slices_chunks_at_the_requested_width() {
+        assert_eq!(chunk_at("123456", 2, 0), "12");
+        assert_eq!(chunk_at("123456", 2, 1), "34");
+        assert_eq!(chunk_at("123456", 2, 2), "56");
+        assert_eq!(chunk_at("123456", 3, 1), "456");
     }
 }
