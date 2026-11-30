@@ -1,0 +1,41 @@
+#!/bin/sh
+set -eu
+
+usage() {
+    printf 'Usage: %s YEAR DAY [INPUT_FILE|-]\n' "$0"
+}
+
+if [ "$#" -eq 1 ] && [ "$1" = "--help" ]; then
+    usage
+    exit 0
+fi
+
+if [ "$#" -lt 2 ] || [ "$#" -gt 3 ]; then
+    usage >&2
+    exit 2
+fi
+
+year=$1
+case "$year" in
+    [0-9][0-9][0-9][0-9]) ;;
+    *) printf 'Expected a four-digit year, got %s.\n' "$year" >&2; exit 2 ;;
+esac
+
+case "$2" in
+    [1-9]|0[1-9]|1[0-9]|2[0-5]) day=$(printf '%02d' "${2#0}") ;;
+    *) printf 'Expected a day from 1 to 25, got %s.\n' "$2" >&2; exit 2 ;;
+esac
+
+repo_dir=$(CDPATH= cd "$(dirname "$0")" && pwd)
+input_file="${3:-"$repo_dir/inputs/$year/day$day.txt"}"
+
+if [ "$input_file" != "-" ]; then
+    if [ ! -f "$input_file" ]; then
+        printf 'Input file not found: %s\n' "$input_file" >&2
+        printf 'Save your input there or pass an input file as the third argument.\n' >&2
+        exit 1
+    fi
+    exec < "$input_file"
+fi
+
+exec cargo run --quiet --manifest-path "$repo_dir/Cargo.toml" -p "aoc-$year" --bin "day$day"
