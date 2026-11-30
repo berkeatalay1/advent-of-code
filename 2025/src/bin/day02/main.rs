@@ -19,8 +19,7 @@ fn main() {
             let id_text = id.to_string();
             let current_len = id_text.len();
             for check_len in 1..=current_len / 2 {
-                if current_len % check_len != 0 {
-                    //println!("Can't divide equal parts, {id}, {current_len}, {check_len}");
+                if check_len * 2 != current_len {
                     continue;
                 }
 
