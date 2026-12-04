@@ -1,29 +1,8 @@
-use std::io::Write;
-use std::process::{Command, Stdio};
+#[path = "../../test_support.rs"]
+mod test_support;
 
 fn assert_total_voltage(input: &str, expected: u64) {
-    let mut child = Command::new(env!("CARGO_BIN_EXE_day03"))
-        .stdin(Stdio::piped())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        .spawn()
-        .expect("failed to start day03");
-
-    child
-        .stdin
-        .take()
-        .expect("day03 stdin should be piped")
-        .write_all(input.as_bytes())
-        .expect("failed to write puzzle input");
-
-    let output = child.wait_with_output().expect("failed to wait for day03");
-    assert!(
-        output.status.success(),
-        "day03 failed for {input:?}: {}",
-        String::from_utf8_lossy(&output.stderr)
-    );
-
-    let stdout = String::from_utf8(output.stdout).expect("day03 should print UTF-8");
+    let stdout = test_support::run_day(env!("CARGO_BIN_EXE_day03"), input);
     let expected_line = format!("Total Voltage is {expected}");
     assert!(
         stdout.lines().any(|line| line == expected_line),

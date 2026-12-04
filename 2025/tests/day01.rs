@@ -1,31 +1,11 @@
-use std::io::Write;
-use std::process::{Command, Stdio};
+#[path = "../../test_support.rs"]
+mod test_support;
 
 const SAMPLE: &str = "L68\nL30\nR48\nL5\nR60\nL55\nL1\nL99\nR14\nL82\n";
 
 fn assert_zero_count(input: &str, expected: u32) {
-    let mut child = Command::new(env!("CARGO_BIN_EXE_day01"))
-        .stdin(Stdio::piped())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        .spawn()
-        .expect("failed to start day01");
-
-    child
-        .stdin
-        .take()
-        .expect("day01 stdin should be piped")
-        .write_all(input.as_bytes())
-        .expect("failed to write puzzle input");
-
-    let output = child.wait_with_output().expect("failed to wait for day01");
-    assert!(
-        output.status.success(),
-        "day01 failed for {input:?}: {}",
-        String::from_utf8_lossy(&output.stderr)
-    );
     assert_eq!(
-        String::from_utf8(output.stdout).expect("day01 should print UTF-8"),
+        test_support::run_day(env!("CARGO_BIN_EXE_day01"), input),
         format!("Total zero count: {expected}\n"),
         "unexpected output for {input:?}"
     );

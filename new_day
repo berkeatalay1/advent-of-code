@@ -58,7 +58,8 @@ source_dir="$bin_dir/day$day"
 input_dir="$repo_dir/inputs/$year"
 input_file="$input_dir/day$day.txt"
 readme="$year_dir/README.md"
-mkdir -p "$source_dir" "$input_dir"
+test_file="$year_dir/tests/day$day.rs"
+mkdir -p "$source_dir" "$input_dir" "$year_dir/tests"
 
 if [ ! -f "$input_file" ]; then
     : > "$input_file"
@@ -71,6 +72,19 @@ fi
 if ! grep -q "^| $day | " "$readme"; then
     printf '| %s | [Day %s](https://adventofcode.com/%s/day/%s) | [Source](src/bin/day%s/) | Ready to start |\n' \
         "$day" "$next_day" "$year" "$next_day" "$day" >> "$readme"
+fi
+
+if [ ! -f "$test_file" ]; then
+    cat > "$test_file" <<RUST
+#[path = "../../test_support.rs"]
+mod test_support;
+
+#[test]
+fn reads_sample_from_stdin() {
+    let output = test_support::run_day(env!("CARGO_BIN_EXE_day$day"), "first\nsecond\n");
+    assert_eq!(output, "Read 2 input lines.\n");
+}
+RUST
 fi
 
 cat > "$source_dir/main.rs" <<'RUST'
@@ -88,3 +102,4 @@ RUST
 
 printf 'Created %s/src/bin/day%s/main.rs and prepared inputs/%s/day%s.txt.\n' "$year" "$day" "$year" "$day"
 printf 'Run it with ./run %s %s.\n' "$year" "$next_day"
+printf 'Test it with ./test %s %s.\n' "$year" "$next_day"
