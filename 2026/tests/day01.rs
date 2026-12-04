@@ -1,8 +1,7 @@
-#[path = "../../test_support.rs"]
-mod test_support;
+use test_support::run_day;
 
 fn run_day01(input: &str) -> String {
-    test_support::run_day(env!("CARGO_BIN_EXE_day01"), input)
+    run_day(env!("CARGO_BIN_EXE_day01"), input)
 }
 
 #[test]

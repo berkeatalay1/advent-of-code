@@ -1,8 +1,7 @@
-#[path = "../../test_support.rs"]
-mod test_support;
+use test_support::run_day;
 
 fn assert_total_voltage(input: &str, expected: u64) {
-    let stdout = test_support::run_day(env!("CARGO_BIN_EXE_day03"), input);
+    let stdout = run_day(env!("CARGO_BIN_EXE_day03"), input);
     let expected_line = format!("Total Voltage is {expected}");
     assert!(
         stdout.lines().any(|line| line == expected_line),

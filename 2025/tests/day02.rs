@@ -1,8 +1,7 @@
-#[path = "../../test_support.rs"]
-mod test_support;
+use test_support::run_day;
 
 fn run_day02(input: &str) -> String {
-    test_support::run_day(env!("CARGO_BIN_EXE_day02"), input)
+    run_day(env!("CARGO_BIN_EXE_day02"), input)
 }
 
 fn chunk_checks(output: &str) -> Vec<&str> {

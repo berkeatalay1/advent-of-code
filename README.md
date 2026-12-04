@@ -30,7 +30,7 @@ Use `./test YEAR DAY` to run the integration tests for the puzzle you’re worki
 ./test 2026 1
 ```
 
-The single-day helper looks for `<year>/tests/day<DD>.rs`. Each test can use the [shared runner](test_support.rs) to pass sample input to its day’s binary and assert on the returned stdout.
+The single-day helper looks for `<year>/tests/day<DD>.rs`. Each test can use the [shared runner](test-support/src/lib.rs) to pass sample input to its day’s binary and assert on the returned stdout.
 
 ## Add a day
 
