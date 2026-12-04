@@ -87,7 +87,7 @@ fn bank_voltage_with_battery_count(bank: &str, count: usize) -> i64 {
     for item in selected_str {
         result_str = (result_str + &item).to_string();
     }
-    return result_str.parse::<i64>().unwrap();
+    result_str.parse::<i64>().unwrap()
 }
 
 #[cfg(test)]
