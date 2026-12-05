@@ -30,5 +30,7 @@ fn main() {
             // Opposite corner: area[y + size][x + size]
         }
     }
-    println!("Square count {sq_counter}")
+    println!("Square count {sq_counter}");
+    // TODO: Add the rotated squares to the Part 2 total.
+    println!("Part 2: {sq_counter}");
 }
