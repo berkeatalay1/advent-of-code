@@ -4,9 +4,7 @@ use std::io::{self, Read};
 
 fn main() {
     let mut input = String::new();
-    io::stdin()
-        .read_to_string(&mut input)
-        .expect("Failed to read puzzle input from stdin");
+    io::stdin().read_to_string(&mut input).expect("Failed to read puzzle input from stdin");
     let mut counts = BTreeMap::new();
     for line in input.lines() {
         let id = line.trim().parse::<i64>().expect("Expected a numeric ID");
@@ -20,8 +18,8 @@ fn main() {
     let mut total = 1;
     for (id, count) in &entries {
         println!("{id}: {count}");
-        total *= id ;
-        counter += 1 ;
+        total *= id;
+        counter += 1;
         if counter == 3 {
             break;
         }
@@ -32,8 +30,8 @@ fn main() {
     let mut total = 1;
     for (id, count) in entries {
         println!("{id}: {count}");
-        total *= id ;
-        counter += 1 ;
+        total *= id;
+        counter += 1;
         if counter == 3 {
             break;
         }

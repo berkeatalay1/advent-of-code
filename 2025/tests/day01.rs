@@ -3,11 +3,7 @@ use test_support::run_day;
 const SAMPLE: &str = "L68\nL30\nR48\nL5\nR60\nL55\nL1\nL99\nR14\nL82\n";
 
 fn assert_zero_count(input: &str, expected: u32) {
-    assert_eq!(
-        run_day(env!("CARGO_BIN_EXE_day01"), input),
-        format!("Total zero count: {expected}\n"),
-        "unexpected output for {input:?}"
-    );
+    assert_eq!(run_day(env!("CARGO_BIN_EXE_day01"), input), format!("Total zero count: {expected}\n"), "unexpected output for {input:?}");
 }
 
 #[test]

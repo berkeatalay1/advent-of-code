@@ -10,9 +10,7 @@ fn main() {
     let mut current_dial = STARTING_NUMBER;
 
     let mut input = String::new();
-    io::stdin()
-        .read_to_string(&mut input)
-        .expect("Failed to read puzzle input from stdin");
+    io::stdin().read_to_string(&mut input).expect("Failed to read puzzle input from stdin");
     let instructions: Vec<&str> = input.lines().collect();
     for instruction in instructions {
         let rotation = &instruction[0..1]; // get first character

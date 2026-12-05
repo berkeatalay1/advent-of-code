@@ -2,9 +2,7 @@ use std::io::{self, Read};
 
 fn main() {
     let mut input = String::new();
-    io::stdin()
-        .read_to_string(&mut input)
-        .expect("Failed to read puzzle input from stdin");
+    io::stdin().read_to_string(&mut input).expect("Failed to read puzzle input from stdin");
 
     println!("Read {} input lines.", input.lines().count());
     let mut total = 0;

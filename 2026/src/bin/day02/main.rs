@@ -3,9 +3,7 @@ use std::io::{self, Read};
 
 fn main() {
     let mut program = String::new();
-    io::stdin()
-        .read_to_string(&mut program)
-        .expect("Failed to read puzzle input from stdin");
+    io::stdin().read_to_string(&mut program).expect("Failed to read puzzle input from stdin");
 
     let route = ['r', 'o', 'y', 'g', 'b', 'v'];
     let mut distance = 0;
@@ -41,7 +39,7 @@ fn main() {
             }
         }
     }
-        println!("{distance}");
+    println!("{distance}");
 
     // Part2 Calculations
 }
@@ -54,7 +52,7 @@ fn program_the_program(program: String) -> String {
         }
         *counts.entry(waypoint).or_insert(0) += 1;
     }
-    
+
     let mut new_program = String::new();
     let order = ['r', 'v', 'b', 'g', 'y', 'o'];
     for waypoint in order {

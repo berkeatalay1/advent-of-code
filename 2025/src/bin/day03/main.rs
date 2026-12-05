@@ -2,18 +2,14 @@ use std::io::{self, Read};
 
 fn main() {
     let mut input = String::new();
-    io::stdin()
-        .read_to_string(&mut input)
-        .expect("Failed to read puzzle input from stdin");
+    io::stdin().read_to_string(&mut input).expect("Failed to read puzzle input from stdin");
 
     println!("Read {} input lines.", input.lines().count());
     let total_voltage = part1(&input);
-    
+
     println!("Total Voltage fort part 1 is {total_voltage}");
     let total_voltage_2 = part2(&input);
     println!("Total Voltage fort part 2 is {total_voltage_2}");
-
-
 }
 
 fn part1(input: &str) -> i64 {
@@ -96,12 +92,7 @@ mod tests {
 
     #[test]
     fn matches_the_twelve_battery_sample() {
-        let sample_banks = [
-            ("987654321111111", 987_654_321_111),
-            ("811111111111119", 811_111_111_119),
-            ("234234234234278", 434_234_234_278),
-            ("818181911112111", 888_911_112_111),
-        ];
+        let sample_banks = [("987654321111111", 987_654_321_111), ("811111111111119", 811_111_111_119), ("234234234234278", 434_234_234_278), ("818181911112111", 888_911_112_111)];
 
         let mut total = 0;
         for (bank, expected) in sample_banks {

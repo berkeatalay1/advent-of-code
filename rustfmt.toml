@@ -1,0 +1,26 @@
+edition = "2024"
+style_edition = "2024"
+
+# File layout
+hard_tabs = false
+tab_spaces = 4
+newline_style = "Unix"
+
+# Compact expressions and function signatures
+max_width = 350
+use_small_heuristics = "Max"
+single_line_if_else_max_width = 100
+single_line_let_else_max_width = 100
+fn_params_layout = "Compressed"
+
+# Imports, modules, and attributes
+reorder_imports = true
+reorder_modules = true
+merge_derives = true
+
+# Expressions and match arms
+remove_nested_parens = true
+use_field_init_shorthand = true
+use_try_shorthand = true
+match_arm_leading_pipes = "Never"
+match_block_trailing_comma = true

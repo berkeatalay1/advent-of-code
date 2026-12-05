@@ -3,10 +3,7 @@ use test_support::run_day;
 fn assert_total_voltage(input: &str, expected: u64) {
     let stdout = run_day(env!("CARGO_BIN_EXE_day03"), input);
     let expected_line = format!("Total Voltage is {expected}");
-    assert!(
-        stdout.lines().any(|line| line == expected_line),
-        "expected {expected_line:?} for {input:?}, got {stdout:?}"
-    );
+    assert!(stdout.lines().any(|line| line == expected_line), "expected {expected_line:?} for {input:?}, got {stdout:?}");
 }
 
 #[test]
